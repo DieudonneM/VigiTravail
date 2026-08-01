@@ -7,7 +7,9 @@ import '../widgets/faq_accordion.dart';
 import '../widgets/app_footer.dart';
 
 class AccueilScreen extends StatefulWidget {
-  const AccueilScreen({super.key});
+  final ValueChanged<int>? onNavigateToTab;
+
+  const AccueilScreen({super.key, this.onNavigateToTab});
 
   @override
   State<AccueilScreen> createState() => _AccueilScreenState();
@@ -30,7 +32,7 @@ class _AccueilScreenState extends State<AccueilScreen> {
       't2': 'CONFIANCE',
       't3': 'DES MAINTENANT',
       'desc':
-          "Déposez votre signalement, joignez vos preuves et suivez l'évolution de votre de dossier avec une expérience numérique claire et professionnelle.",
+          "Déposez votre signalement, joignez vos preuves et suivez l'évolution de votre dossier avec une expérience numérique claire et professionnelle.",
     },
     {
       'image': 'medias/CARROUSEL03.png',
@@ -38,27 +40,48 @@ class _AccueilScreenState extends State<AccueilScreen> {
       't2': 'CONDITIONS AU TRAVAIL',
       't3': 'NOTRE PRIORITÉ',
       'desc':
-          "Sous l'impulsion du Président de le République Félix-Antoine TSHISEKEDI TSHILOMBO, chaque Congolais doit travailler dans la dignité, la sécurité et le respect de ses droits.",
+          "Sous l'impulsion du Président de la République Félix-Antoine TSHISEKEDI TSHILOMBO, chaque Congolais doit travailler dans la dignité, la sécurité et le respect de ses droits.",
     },
   ];
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppTheme.backgroundColor,
-      body: SingleChildScrollView(
+    return ColoredBox(
+      color: AppTheme.backgroundColor,
+      child: SingleChildScrollView(
         child: Column(
           children: [
-            HeroCarousel(
-              carouselData: carouselData,
-              onPageChanged: (index) {
-                // Logique optionnelle si l'écran parent doit réagir
-              },
+            Semantics(
+              container: true,
+              label: 'Section principale de présentation',
+              child: HeroCarousel(
+                carouselData: carouselData,
+                onPageChanged: (index) {
+                  // Logique optionnelle si l'écran parent doit réagir
+                },
+                onPrimaryAction: () => widget.onNavigateToTab?.call(1),
+              ),
             ),
-            const MinisterCard(),
-            const ProcessStepper(),
-            const FaqAccordion(),
-            const AppFooter(),
+            Semantics(
+              container: true,
+              label: 'Section message du ministre',
+              child: const MinisterCard(),
+            ),
+            Semantics(
+              container: true,
+              label: 'Section étapes du processus',
+              child: const ProcessStepper(),
+            ),
+            Semantics(
+              container: true,
+              label: 'Section questions fréquentes',
+              child: const FaqAccordion(),
+            ),
+            Semantics(
+              container: true,
+              label: 'Pied de page institutionnel',
+              child: const AppFooter(),
+            ),
           ],
         ),
       ),

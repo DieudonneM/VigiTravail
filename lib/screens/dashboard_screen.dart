@@ -6,7 +6,6 @@ class DashboardScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const Color primaryBlue = Color(0xFF134294);
-    const Color primaryLight = Color(0xFF1E5BB5);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FB),

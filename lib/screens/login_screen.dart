@@ -64,7 +64,7 @@ class _LoginScreenState extends State<LoginScreen> {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: LinearGradient(
-                  colors: [primary.withOpacity(0.23), primary.withOpacity(0.05)],
+                  colors: [primary.withValues(alpha: 0.23), primary.withValues(alpha: 0.05)],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -89,7 +89,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             color: Colors.white,
                             boxShadow: [
                               BoxShadow(
-                                color: primary.withOpacity(0.16),
+                                color: primary.withValues(alpha: 0.16),
                                 blurRadius: 34,
                                 offset: const Offset(0, 18),
                               ),
@@ -121,12 +121,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       Container(
                         padding: const EdgeInsets.fromLTRB(18, 20, 18, 16),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.95),
+                          color: Colors.white.withValues(alpha: 0.95),
                           borderRadius: BorderRadius.circular(24),
                           border: Border.all(color: Colors.white),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withOpacity(0.07),
+                              color: Colors.black.withValues(alpha: 0.07),
                               blurRadius: 26,
                               offset: const Offset(0, 14),
                             ),
@@ -224,7 +224,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   color: primary,
                                   fontWeight: FontWeight.w700,
                                   decoration: TextDecoration.underline,
-                                  decorationColor: primary.withOpacity(0.45),
+                                  decorationColor: primary.withValues(alpha: 0.45),
                                 ),
                                 recognizer: TapGestureRecognizer()
                                   ..onTap = () => Navigator.pushNamed(context, '/signup'),

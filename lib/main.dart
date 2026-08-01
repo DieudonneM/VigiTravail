@@ -48,15 +48,20 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   int _selectedIndex = 0;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  late final List<Widget> _widgetOptions;
 
-  static const List<Widget> _widgetOptions = <Widget>[
-    AccueilScreen(),
-    DenoncerScreen(),
-    SuiviScreen(),
-    MonEspaceScreen(),
-    DashboardScreen(),
-    AProposScreen(),
-  ];
+  @override
+  void initState() {
+    super.initState();
+    _widgetOptions = <Widget>[
+      AccueilScreen(onNavigateToTab: _onItemTapped),
+      const DenoncerScreen(),
+      const SuiviScreen(),
+      const MonEspaceScreen(),
+      const DashboardScreen(),
+      const AProposScreen(),
+    ];
+  }
 
   void _onItemTapped(int index) {
     setState(() {
@@ -168,7 +173,7 @@ class _MyHomePageState extends State<MyHomePage> {
           ),
         ],
       ),
-      body: _widgetOptions.elementAt(_selectedIndex),
+        body: _widgetOptions.elementAt(_selectedIndex),
       bottomNavigationBar: _selectedIndex < 4
           ? BottomNavBar(
               selectedIndex: _selectedIndex,
